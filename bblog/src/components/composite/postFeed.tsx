@@ -3,10 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Card, CardDescription } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import type { PostCard } from "@/types/Post";
+import { formatDate } from "@/lib/utils";
 
 type Props = {
   initialItems: PostCard[];
@@ -21,7 +19,6 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
   const [done, setDone] = useState(initialItems.length >= total);
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   const hasMore = useMemo(
     () => !done && items.length < total,
@@ -79,118 +76,58 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
 
   return (
     <>
-      <ul className="grid gap-8 w-full min-w-0">
+      <ul className="mt-10 w-full min-w-0 border-t border-border">
         {items.map((post, idx) => {
           const intro = post.intro?.trim() ?? "";
+          const prettyDate = formatDate(post.date);
+          const tags = Array.isArray(post.tags) ? post.tags.slice(0, 4) : [];
 
           return (
-            <motion.li
-              key={post._id}
-              className="w-full min-w-0"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-              whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-              viewport={{ amount: 0.2, once: true }}
-              transition={{
-                duration: 0.45,
-                ease: [0.22, 1, 0.36, 1],
-                delay: Math.min(idx * 0.03, 0.15),
-              }}
-            >
-              <article className="grid gap-5 sm:gap-6 grid-cols-1 xl:grid-cols-2 items-start w-full min-w-0">
-                {/* Media col */}
+            <li key={post._id} className="border-b border-border py-7">
+              <article>
                 <Link
                   href={`/blog/${post.id}`}
-                  className="group block w-full min-w-0"
-                  aria-label={post.title}
+                  className="group grid items-center gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10"
                 >
-                  <div className="relative rounded-xl overflow-hidden bg-neutral-100 aspect-[16/10] w-full min-w-0">
-                    {post.thumbnailUrl ? (
+                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md bg-muted">
+                    {post.thumbnailUrl && (
                       <Image
                         src={post.thumbnailUrl}
-                        alt={
-                          post.title
-                            ? `Thumbnail for ${post.title}`
-                            : "Post image"
-                        }
+                        alt=""
                         fill
-                        className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                        sizes="(min-width:1280px) 50vw, 100vw"
-                        loading="lazy"
-                        decoding="async"
+                        priority={idx < 2}
+                        sizes="(min-width:768px) 40vw, 100vw"
+                        className="object-cover transition-opacity duration-300 group-hover:opacity-85"
                       />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-stone-100 to-stone-200" />
+                    )}
+                  </div>
+
+                  <div className="min-w-0">
+                    {prettyDate && (
+                      <time
+                        dateTime={new Date(post.date).toISOString()}
+                        className="text-sm text-muted-foreground"
+                      >
+                        {prettyDate}
+                      </time>
+                    )}
+                    <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.2] tracking-tight text-balance underline-offset-4 decoration-1 group-hover:underline md:text-[2rem]">
+                      {post.title}
+                    </h2>
+                    {intro && (
+                      <p className="mt-3 line-clamp-3 max-w-[60ch] leading-relaxed text-muted-foreground">
+                        {intro}
+                      </p>
+                    )}
+                    {tags.length > 0 && (
+                      <p className="mt-4 text-sm text-muted-foreground">
+                        {tags.join(", ")}
+                      </p>
                     )}
                   </div>
                 </Link>
-
-                {/* Content col */}
-                <Card className="h-full relative bg-primary overflow-hidden md:p-6 w-full min-w-0 shadow-none border-none">
-                  {/* Meta */}
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
-                    {post.date && (
-                      <time dateTime={new Date(post.date).toISOString()}>
-                        {new Date(post.date).toLocaleDateString(undefined, {
-                          year: "numeric",
-                          month: "short",
-                          day: "2-digit",
-                        })}
-                      </time>
-                    )}
-                  </div>
-
-                  {/* Title */}
-                  <h2 className="mt-1 font-lora text-xl md:text-2xl leading-snug">
-                    <Link
-                      href={`/blog/${post.id}`}
-                      className="underline-offset-4 decoration-transparent hover:underline focus-visible:underline focus-visible:outline-none"
-                    >
-                      {post.title}
-                    </Link>
-                  </h2>
-
-                  {/* Excerpt */}
-                  {intro && (
-                    <CardDescription className="mt-3 text-sm md:text-base text-gray-700 leading-relaxed">
-                      {intro}
-                    </CardDescription>
-                  )}
-
-                  {/* Tags */}
-                  {Array.isArray(post.tags) && post.tags.length > 0 && (
-                    <ul className="mt-4 flex font-poppins flex-wrap gap-2">
-                      {post.tags.slice(0, 5).map((tag) => (
-                        <li key={tag}>
-                          <span className="rounded-full flex justify-center bg-secondary text-black px-2.5 py-1 text-xs font-medium">
-                            {tag}
-                          </span>
-                        </li>
-                      ))}
-                      {post.tags.length > 5 && (
-                        <li>
-                          <span className="rounded-full flex justify-center bg-secondary text-black px-2.5 py-1 text-xs font-medium">
-                            +{post.tags.length - 5} more
-                          </span>
-                        </li>
-                      )}
-                    </ul>
-                  )}
-
-                  {/* CTA */}
-                  <div className="mt-5 flex items-center justify-between gap-3 flex-wrap">
-                    <Link
-                      href={`/blog/${post.id}`}
-                      className="text-sm font-medium underline underline-offset-4 hover:no-underline"
-                      aria-label={`Read ${post.title}`}
-                    >
-                      Read post →
-                    </Link>
-                  </div>
-                </Card>
               </article>
-
-              <Separator className="my-6 md:my-8 bg-secondary" />
-            </motion.li>
+            </li>
           );
         })}
       </ul>
@@ -198,16 +135,11 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
       {/* Sentinel */}
       <div
         ref={sentinelRef}
-        className="h-12 w-full flex items-center justify-center"
+        className="flex h-16 w-full items-center justify-center text-sm text-muted-foreground"
+        aria-live="polite"
       >
-        {loading && (
-          <span className="text-sm text-muted-foreground">Loading more…</span>
-        )}
-        {!hasMore && (
-          <span className="text-xs text-muted-foreground">
-            You’ve reached the end.
-          </span>
-        )}
+        {loading && <span>Loading more articles…</span>}
+        {!hasMore && !loading && <span>That’s every article so far.</span>}
       </div>
     </>
   );

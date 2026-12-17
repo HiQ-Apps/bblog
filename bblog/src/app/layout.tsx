@@ -1,9 +1,8 @@
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display, Lora, Poppins } from "next/font/google";
+import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
 import {
@@ -12,28 +11,21 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
-import AppSidebar from "@/components/composite/appSidebar";
-import MobileNavbar from "@/components/composite/mobileNavMenu";
-import HomeBanner from "@/components/composite/logoBanner";
+import SiteHeader from "@/components/site/siteHeader";
+import SiteFooter from "@/components/site/siteFooter";
 
-const playfair = Playfair_Display({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-newsreader",
   display: "swap",
-  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
-const lora = Lora({
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-lora",
+  variable: "--font-hanken",
   display: "swap",
-  weight: ["400", "700"],
-});
-const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  display: "swap",
-  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -83,33 +75,21 @@ export default async function RootLayout({
         <meta name="fo-verify" content="6337d716-9792-4f87-b1bd-7c2886f3c118" />
       </head>
       <body
-        className={`${poppins.variable} ${playfair.variable} ${lora.variable} bg-primary antialiased w-full overflow-x-hidden`}
+        className={`${newsreader.variable} ${hanken.variable} antialiased w-full overflow-x-hidden`}
       >
-        <SidebarProvider defaultOpen>
-          <div className="flex min-h-screen w-full flex-col items-center">
-            <HomeBanner />
-
-            {/* Mobile nav only on screens < md */}
-            <div className="w-full flex justify-center items-center xl:hidden">
-              <MobileNavbar />
-            </div>
-
-            <main
-              id="main-content"
-              className="flex w-full flex-row relative min-w-0 min-h-0 overflow-x-hidden"
-              role="main"
-            >
-              <div className="hidden xl:block shrink-0">
-                <AppSidebar />
-              </div>
-
-              {/* This is the column that was getting a nested scrollbar */}
-              <div className="flex-1 min-w-0 min-h-0 flex justify-center w-full overflow-visible">
-                {children}
-              </div>
-            </main>
-          </div>
-        </SidebarProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <div className="flex min-h-screen w-full flex-col">
+          <SiteHeader />
+          <main id="main-content" className="w-full min-w-0 flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </div>
 
         {/* Sitewide JSON-LD */}
         <Script

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { MotionImageFrame, MotionCTA } from "./cardMotionWrapper";
 
 /** ---------- Shared types ---------- **/
 export type PriceSnap = {
@@ -82,68 +81,60 @@ export default function ProductCard({
     <article
       itemScope
       itemType="https://schema.org/Product"
-      className={`group relative ${className ?? ""}`}
+      className={`not-prose my-8 font-sans ${className ?? ""}`}
     >
-      <div className="border-3 border-accent bg-white rounded-xl my-3 w-full">
-        <div className="p-4 sm:p-5 md:p-6">
-          {/* wrapper inside the card */}
-          <div
-            className="
-              grid grid-cols-1
-              lg:[grid-template-columns:280px_minmax(0,1fr)]
-              gap-4 md:gap-6
-              items-start md:items-center   /* ⬅ top on mobile, centered on md+ */
-            "
-          >
-            {/* Left: image */}
-            <MotionImageFrame className="relative overflow-hidden rounded-xl bg-white aspect-[4/3] md:aspect-auto md:h-72">
-              <Image
-                src={img}
-                alt={title || "Product image"}
-                fill
-                className="object-contain object-center"
-                sizes="(min-width:1024px) 320px, (min-width:768px) 50vw, 100vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </MotionImageFrame>
-
-            {/* Right: text */}
-            <div className="min-w-0 flex flex-col justify-center items-center text-center md:items-start md:text-left px-1 sm:px-2">
-              <div className="w-full max-w-[38ch] md:max-w-none">
-                <h3 className="font-lora text-xl sm:text-2xl font-bold leading-snug break-words">
-                  {title}
-                </h3>
-
-                {description && (
-                  <p
-                    itemProp="description"
-                    className="mt-2 mb-3 text-sm md:text-base leading-relaxed text-neutral-700 break-words"
-                  >
-                    {description}
-                  </p>
-                )}
-
-                {features?.length ? (
-                  <ul className="mt-1 mb-4 list-disc list-inside text-left text-sm text-neutral-700 space-y-1 break-words">
-                    {features.slice(0, 5).map((f, i) => (
-                      <li key={i}>{f}</li>
-                    ))}
-                  </ul>
-                ) : null}
-
-                {url && (
-                  <div className="w-full">
-                    <MotionCTA href={url} label={`View ${title} on ${site}`}>
-                      {prettyPrice
-                        ? `${prettyPrice} on ${site}`
-                        : `View on ${site}`}
-                    </MotionCTA>
-                  </div>
-                )}
-              </div>
-            </div>
+      <div className="grid items-center gap-5 rounded-md border border-black p-5 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-7 sm:p-6">
+        {img && (
+          <div className="relative mx-auto aspect-square w-full max-w-[240px] overflow-hidden bg-white sm:max-w-none">
+            <Image
+              src={img}
+              alt={title || "Product image"}
+              fill
+              className="object-contain object-center"
+              sizes="(min-width:640px) 200px, 240px"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
+        )}
+
+        <div className={`min-w-0 ${img ? "" : "sm:col-span-2"}`}>
+          <p className="text-sm text-muted-foreground">{site}</p>
+          <h3
+            itemProp="name"
+            className="mt-1 font-serif text-2xl leading-snug break-words"
+          >
+            {title}
+          </h3>
+
+          {description && (
+            <p
+              itemProp="description"
+              className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground break-words"
+            >
+              {description}
+            </p>
+          )}
+
+          {features?.length ? (
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-[0.9375rem] leading-relaxed break-words">
+              {features.slice(0, 5).map((f, i) => (
+                <li key={i}>{f}</li>
+              ))}
+            </ul>
+          ) : null}
+
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              aria-label={`View ${title} on ${site}`}
+              className="mt-5 inline-block rounded-md bg-black px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-opacity hover:opacity-80"
+            >
+              {prettyPrice ? `${prettyPrice} on ${site}` : `View on ${site}`}
+            </a>
+          )}
         </div>
       </div>
     </article>

@@ -28,33 +28,43 @@ export default function DiscountCodes({ codes }: { codes: DiscountCode[] }) {
   };
 
   return (
-    <section className="mt-8">
-      <h2 className="font-lora text-2xl font-bold">Discount Codes</h2>
-      <div className="mt-4 flex flex-wrap gap-4">
+    <section className="mt-8 font-sans" aria-labelledby="discount-codes-heading">
+      <h2 id="discount-codes-heading" className="text-sm font-semibold">
+        Discount codes
+      </h2>
+      <ul className="mt-3 flex flex-wrap gap-3">
         {codes.map((code) => (
-          <div
+          <li
             key={code._key}
-            className="flex items-center gap-2 p-2 rounded max-w-sm"
+            className="flex items-center gap-3 rounded-md border border-dashed border-black py-2 pl-4 pr-2"
           >
-            <p className="font-bold">{code.code}</p>
+            <div>
+              <p className="font-semibold tracking-wide">{code.code}</p>
+              {code.description && (
+                <p className="text-sm text-muted-foreground">
+                  {code.description}
+                </p>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => handleCopy(code.code, code._key)}
-              className="p-1 cursor-pointer hover:bg-secondary rounded-sm"
+              className="flex cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm hover:bg-muted"
               aria-label={`Copy discount code ${code.code}`}
             >
               {copiedKey === code._key ? (
-                <CheckIcon className="h-5 w-5" />
+                <>
+                  <CheckIcon className="h-4 w-4" /> Copied
+                </>
               ) : (
-                <CopyIcon className="h-5 w-5" />
+                <>
+                  <CopyIcon className="h-4 w-4" /> Copy
+                </>
               )}
             </button>
-            {code.description && (
-              <p className="text-sm text-neutral-700">{code.description}</p>
-            )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

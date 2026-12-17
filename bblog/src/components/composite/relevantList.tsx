@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import PostTile from "@/components/site/postTile";
 import type { PostResponse } from "@/types/Post";
 
 export type RelevantCarouselProps = {
@@ -22,7 +22,7 @@ export default function RelevantList({
   currentSlug,
   limit = 12,
   className,
-  heading = "Related Posts",
+  heading = "Related articles",
 }: RelevantCarouselProps) {
   const [relatedPosts, setRelatedPosts] = useState<PostResponse[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -77,25 +77,24 @@ export default function RelevantList({
   if (!canLoad) return null;
 
   return (
-    <section className={(className ?? "") + " w-full"}>
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">{heading}</h2>
-        <Link
-          href={`/blog?tags=${encodeURIComponent(tags.join(","))}`}
-          className="text-sm underline"
-        >
-          See more
+    <section className={(className ?? "") + " w-full font-sans"}>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="font-serif text-3xl">{heading}</h2>
+        <Link href="/blog/tags" className="text-link text-[0.9375rem]">
+          Browse topics
         </Link>
       </div>
 
       {/* Loading state */}
       {loading && (
-        <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3"
+          aria-hidden
+        >
           {Array.from({ length: 3 }).map((_, i) => (
-            <li key={i} className="rounded-2xl border bg-card p-3 shadow-sm">
-              <div className="aspect-[4/3] w-full animate-pulse rounded-lg bg-muted" />
-              <div className="mt-2 h-4 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="mt-1 h-4 w-1/2 animate-pulse rounded bg-muted" />
+            <li key={i}>
+              <div className="aspect-[3/2] w-full animate-pulse rounded-md bg-muted" />
+              <div className="mt-4 h-4 w-3/4 animate-pulse rounded bg-muted" />
             </li>
           ))}
         </ul>
@@ -103,51 +102,30 @@ export default function RelevantList({
 
       {/* Error */}
       {!loading && error && (
-        <p className="py-4 text-sm text-red-600">
-          Could not load related posts: {error}
+        <p className="mt-6 text-sm text-muted-foreground">
+          Related articles could not be loaded. Browse topics to find more.
         </p>
       )}
 
       {/* Empty */}
       {!loading && !error && topThree.length === 0 && (
-        <p className="py-4 text-sm text-neutral-500">No related posts found.</p>
+        <p className="mt-6 text-sm text-muted-foreground">
+          No related articles yet. Browse topics to find more.
+        </p>
       )}
 
       {/* List (3 random) */}
       {!loading && !error && topThree.length > 0 && (
-        <ul className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-3">
           {topThree.map((p) => (
-            <li key={p._id}>
-              <Link href={`/blog/${p.slug}`} className="block h-full">
-                <article className="h-full rounded-2xl border bg-card p-3 shadow-sm transition hover:shadow-md">
-                  <div className="relative w-full overflow-hidden rounded-lg aspect-[4/3]">
-                    {p.heroImage?.asset?.url ? (
-                      <Image
-                        src={p.heroImage.asset.url}
-                        alt={p.heroImage.alt || p.title}
-                        fill
-                        className="object-cover"
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                        draggable={false}
-                      />
-                    ) : (
-                      <div className="h-full w-full rounded-lg bg-muted" />
-                    )}
-                  </div>
-
-                  <h3 className="mt-2 line-clamp-2 text-base font-semibold">
-                    {p.title}
-                  </h3>
-
-                  {p.preview ? (
-                    <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                      {p.preview}
-                    </p>
-                  ) : null}
-                </article>
-              </Link>
+            <li key={p._id} className="min-w-0">
+              <PostTile
+                href={`/blog/${p.slug}`}
+                title={p.title}
+                imageUrl={p.heroImage?.asset?.url}
+                imageAlt={p.heroImage?.alt ?? ""}
+                sizes="(min-width:640px) 33vw, 100vw"
+              />
             </li>
           ))}
         </ul>

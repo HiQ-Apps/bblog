@@ -6,10 +6,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-poppins: var(--font-poppinsserrat);
-  --font-playfair: var(--font-playfair);
-  --font-lora: var(--font-lora);
-  --font-poppins: var(--font-poppins);
+
+  /* Two families: a reading serif and a quiet sans for interface text. */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Legacy utility names kept so older markup follows the new type system. */
+  --font-playfair: var(--font-serif);
+  --font-lora: var(--font-serif);
+  --font-poppins: var(--font-sans);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,86 +44,106 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
+/*
+  Black and white.
+  Paper  #ffffff   page
+  Ink    #000000   text, buttons, active states
+  Stone  #5c5c5c   secondary text
+  Mist   #e5e5e5   hairlines
+  Fog    #f4f4f4   image placeholders, quiet fills
+  The only colour on the site is the green of the logo and the photographs.
+*/
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #f3e9df;
-  --primary-foreground: oklch(0% 0 0);
-  --secondary: #c89b83;
-  --secondary-foreground: oklch(0% 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: #347262;
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(100% 0.00011 271.152);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: #f3e9df ;
-  --sidebar-foreground: #f3e9df;
-  --sidebar-primary: #f3e9df;
-  --sidebar-primary-foreground: #f3e9df;
-  --sidebar-accent:  #f3e9df;
+  --radius: 0.25rem;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f4;
+  --secondary-foreground: #000000;
+  --muted: #f4f4f4;
+  --muted-foreground: #5c5c5c;
+  --accent: #000000;
+  --accent-foreground: #ffffff;
+  --destructive: #000000;
+  --border: #e5e5e5;
+  --input: #cfcfcf;
+  --ring: #000000;
+  --chart-1: #000000;
+  --chart-2: #3d3d3d;
+  --chart-3: #5c5c5c;
+  --chart-4: #9a9a9a;
+  --chart-5: #cfcfcf;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f4;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #efd8c1;
-  --sidebar-ring: oklch(0% 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar-border: #e5e5e5;
+  --sidebar-ring: #000000;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #000000;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+  }
+  /* An ad slot that AdSense could not fill should not leave a blank block. */
+  ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page column shared by every page. */
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Underlined text link used in running copy and for "read more" actions. */
+  .text-link {
+    @apply underline decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-transparent;
+  }
+  /* Long-form copy outside of articles (about, disclaimer). */
+  .prose-quiet {
+    @apply font-serif text-[1.1875rem] leading-[1.7];
+  }
+  .prose-quiet > * + * {
+    @apply mt-5;
   }
 }

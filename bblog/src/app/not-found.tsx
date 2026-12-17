@@ -3,29 +3,24 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-6 text-center">
-      <p className="text-sm uppercase tracking-widest text-gray-500">404</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+    <div className="shell flex min-h-[55vh] flex-col justify-center py-20">
+      <h1 className="font-serif text-5xl tracking-tight md:text-6xl">
         Page not found
       </h1>
-      <p className="mt-3 text-gray-600">
-        Sorry, we couldn’t find the page you’re looking for.
+      <p className="mt-4 max-w-[48ch] text-lg text-muted-foreground">
+        This page doesn’t exist or has moved. The articles are all still here.
       </p>
-
-      <div className="mt-8 flex items-center gap-3">
-        <Link
-          href="/"
-          className="rounded-xl border px-4 py-2 text-sm transition bg-secondary hover:bg-secondary/90 text-white"
-        >
-          Go home
-        </Link>
+      <div className="mt-8 flex flex-wrap items-center gap-6 text-[0.9375rem]">
         <Link
           href="/blog"
-          className="rounded-xl bg-secondary px-4 py-2 text-sm text-white transition hover:opacity-90 hover:bg-secondary/90"
+          className="rounded-md bg-black px-5 py-2.5 text-white transition-opacity hover:opacity-80"
         >
           Browse articles
         </Link>
+        <Link href="/" className="text-link">
+          Go to the home page
+        </Link>
       </div>
-    </main>
+    </div>
   );
 }
