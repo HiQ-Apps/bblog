@@ -83,7 +83,7 @@ function generateHeadingId(text: string): string {
     .replace(/[^\w\s-]/g, "") // Remove special chars
     .replace(/\s+/g, "-") // Replace spaces with hyphens
     .replace(/-+/g, "-") // Replace multiple hyphens with single
-    .trim();
+    .replace(/^-|-$/g, ""); // Drop hyphens left by leading/trailing spaces
 }
 
 // Helper: Extract text content from PortableText children

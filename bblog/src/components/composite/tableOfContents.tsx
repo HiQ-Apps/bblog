@@ -21,7 +21,7 @@ export default function TableOfContents({
   // Only H2s
   const h2Items = useMemo(
     () => (items ?? []).filter((i) => i.level === 2),
-    [items]
+    [items],
   );
 
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -34,32 +34,34 @@ export default function TableOfContents({
       .filter(Boolean) as HTMLElement[];
     if (heads.length === 0) return;
 
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-          return;
-        }
-
-        const above = entries
-          .filter((e) => e.boundingClientRect.top < 100)
-          .sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top);
-
-        if (above[0]?.target?.id) setActiveId(above[0].target.id);
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px -70% 0px",
-        threshold: [0, 0.25, 0.5, 0.75, 1],
+    // The current section is the last heading that has scrolled past the
+    // top of the viewport. Recomputed from every heading on each scroll, so
+    // it stays right when jumping, scrolling fast, or scrolling back up.
+    const OFFSET = 120;
+    const update = () => {
+      let current = heads[0].id;
+      for (const el of heads) {
+        if (el.getBoundingClientRect().top <= OFFSET) current = el.id;
+        else break;
       }
-    );
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (
+        atBottom &&
+        heads[heads.length - 1].getBoundingClientRect().top < window.innerHeight
+      )
+        current = heads[heads.length - 1].id;
+      setActiveId(current);
+    };
 
-    heads.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [h2Items, scrollSpy]);
 
   if (h2Items.length === 0) return null;
