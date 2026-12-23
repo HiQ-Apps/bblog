@@ -17,7 +17,7 @@ export default function AmazonInput(props: ObjectInputProps) {
       const asin = extractAsin(raw);
 
       const res = await fetch(
-        `https://www.thegoodstandard.org/api/amazon-search?asin=${encodeURIComponent(asin)}`
+        `https://blog.thegoodstandard.org/api/amazon-search?asin=${encodeURIComponent(asin)}`
       );
 
       const data = await res.json();

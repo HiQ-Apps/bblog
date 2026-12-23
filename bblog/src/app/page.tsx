@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HorizontalAd from "@/components/composite/horizontalAd";
@@ -7,6 +8,10 @@ import { formatDate } from "@/lib/utils";
 import type { PostCard, PostResponse } from "@/types/Post";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function Home() {
   const [recent, highlighted] = (await Promise.all([

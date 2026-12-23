@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Disclaimer and privacy",
+  description:
+    "Affiliate disclosure, disclaimer, and privacy policy for The Good Standard.",
+  alternates: { canonical: "/disclaimer" },
+};
+
 const DisclaimerPage = () => {
   return (
     <div className="shell pt-10 md:pt-14">

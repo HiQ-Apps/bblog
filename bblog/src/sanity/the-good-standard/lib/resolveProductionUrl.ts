@@ -13,7 +13,7 @@ export default function resolveProductionUrl(
   if (!slug) return undefined;
 
   const baseUrl =
-    process.env.NEXT_PUBLIC_PREVIEW_URL || "https://thegoodstandard.org";
+    process.env.NEXT_PUBLIC_PREVIEW_URL || "https://blog.thegoodstandard.org";
   const url = new URL("/api/preview", baseUrl);
   url.searchParams.set("slug", slug);
 
