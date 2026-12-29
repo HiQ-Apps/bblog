@@ -31,7 +31,7 @@ A post has three tabs: **Writing** (stage, format, title, opening line, main pho
   - **Journal**: no main photo on the page, a large opening line, smaller photos.
   - **Guide**: the contents listed first, and the main headings numbered.
   - **Roundup**: for gift guides and lists. Write each entry as a smaller heading, then the product, then your notes, and entries that follow one another are set side by side.
-  - **Feature**: the title on a green band with the main photo set into it.
+  - **Feature**: the title on a black band with the main photo set into it.
 - **Ratings** are out of 5 with one decimal, typed in the Details tab. They show as stars: 3.2 fills three stars and a fifth of the next.
 - **Experience details** in the Details tab (verdict, what it was, where, price, how long, website) show as a "Good to know" table near the top of a post. For a facial, a sauna, a class, a retreat.
 - **Good to know** can also be added anywhere in the body as a small table of your own rows.
@@ -44,7 +44,7 @@ A post has three tabs: **Writing** (stage, format, title, opening line, main pho
 
 ## Changing the look
 
-- **Colours** are at the top of `src/app/globals.css`. `--deep` is the green of the footer, the Popular band, the menu and the Feature format; `--leaf` is the green of the stars. Change a value once and every place that uses it follows.
+- **Colours** are at the top of `src/app/globals.css`. The site is black and white; `--deep` is the green of the footer, the only colour. Change a value once and every place that uses it follows.
 - **Fonts and page width** are set in `site.config.ts`, under `look`: a typeface for each of four jobs (the name, headlines, article text, and menus and buttons), whether the name is in capitals, and whether pages run the full width of the window or keep to a column. The site uses the same three as rosymelon: Cormorant for the name and headlines, Literata for article text, and Archivo for menus and small print. To use another typeface, load it in `src/lib/fonts.ts` and add a line for it in `look.ts`.
 - **Dates on the home page and the Blog page** are off. `datesOnCards` in `site.config.ts` turns them back on. An article always shows its own date.
 - **Name, address, email, accounts and the kinds of link** are in `site.config.ts`.

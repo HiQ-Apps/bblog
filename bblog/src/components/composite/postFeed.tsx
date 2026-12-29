@@ -113,7 +113,7 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
                       </time>
                     )}
                     <h2
-                      className={`font-serif text-[1.75rem] leading-[1.2] tracking-tight text-balance transition-colors group-hover:text-leaf md:text-[2rem] ${
+                      className={`font-serif text-[1.75rem] leading-[1.2] tracking-tight text-balance transition-colors group-hover:text-neutral-500 md:text-[2rem] ${
                         prettyDate ? "mt-1.5" : ""
                       }`}
                     >

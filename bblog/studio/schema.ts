@@ -385,7 +385,7 @@ const post = defineType({
           { title: "Journal: no main photo on the page, a large opening line, small photos", value: "journal" },
           { title: "Guide: contents listed first, headings numbered", value: "guide" },
           { title: "Roundup: products side by side in a grid, for gift guides and lists", value: "roundup" },
-          { title: "Feature: title on a green band, main photo set into it", value: "feature" },
+          { title: "Feature: title on a black band, main photo set into it", value: "feature" },
         ],
         layout: "radio",
       },

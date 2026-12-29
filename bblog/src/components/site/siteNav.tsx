@@ -25,8 +25,8 @@ export default function SiteNav() {
               <Link
                 href={page.href}
                 aria-current={pathname === page.href ? "page" : undefined}
-                className={`block py-3.5 transition-colors hover:text-leaf ${
-                  here ? "font-medium text-leaf" : ""
+                className={`block py-3.5 transition-colors hover:text-neutral-500 ${
+                  here ? "font-semibold" : ""
                 }`}
               >
                 {page.label}

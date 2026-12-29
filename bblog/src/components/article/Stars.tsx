@@ -13,14 +13,14 @@ function Star({ className }: { className: string }) {
 
 type Props = {
   rating: number;
-  /** "light" is for stars sitting on the green. */
-  tone?: "leaf" | "light";
+  /** "light" is for stars sitting on black. */
+  tone?: "dark" | "light";
   className?: string;
 };
 
-export default function Stars({ rating, tone = "leaf", className = "" }: Props) {
+export default function Stars({ rating, tone = "dark", className = "" }: Props) {
   const shown = Number(rating.toFixed(1));
-  const filled = tone === "light" ? "text-white" : "text-leaf";
+  const filled = tone === "light" ? "text-white" : "text-black";
   const empty = tone === "light" ? "text-white/30" : "text-[#d6d6d6]";
 
   return (

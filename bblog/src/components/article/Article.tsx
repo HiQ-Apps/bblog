@@ -249,7 +249,7 @@ function Guide({ post, toc }: TopProps) {
                   <span className="tabular-nums text-muted-foreground">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="transition-colors group-hover:text-leaf">{item.text}</span>
+                  <span className="transition-colors group-hover:text-neutral-500">{item.text}</span>
                 </a>
               </li>
             ))}
@@ -285,13 +285,13 @@ function Roundup({ post }: TopProps) {
   );
 }
 
-/** Feature: title on a green band, main photo set into it. */
+/** Feature: title on a black band, main photo set into it. */
 function Feature({ post }: TopProps) {
   const hero = post.hero;
   return (
     <header>
       <div
-        className={`bg-deep pt-12 text-deep-foreground md:pt-20 ${hero ? "pb-28 md:pb-44" : "pb-12 md:pb-20"}`}
+        className={`bg-black pt-12 text-white md:pt-20 ${hero ? "pb-28 md:pb-44" : "pb-12 md:pb-20"}`}
       >
         <div className="shell text-center">
           <Meta post={post} className="justify-center text-white/75" />

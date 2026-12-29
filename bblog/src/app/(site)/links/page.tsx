@@ -127,7 +127,7 @@ export default async function LinksPage() {
                         {shop && (
                           <p className="mt-4 text-sm text-muted-foreground">{shop}</p>
                         )}
-                        <h3 className="mt-1 font-serif text-[1.375rem] leading-snug text-balance transition-colors group-hover:text-leaf">
+                        <h3 className="mt-1 font-serif text-[1.375rem] leading-snug text-balance transition-colors group-hover:text-neutral-500">
                           {item.title}
                         </h3>
                         {item.price && <p className="mt-1 text-[0.9375rem]">{item.price}</p>}
@@ -151,7 +151,7 @@ export default async function LinksPage() {
                   return (
                     <li key={item._key} className="min-w-0">
                       <a href={item.url} target="_blank" rel={rel(item)} className="group block">
-                        <h3 className="font-serif text-[1.375rem] leading-snug text-balance transition-colors group-hover:text-leaf">
+                        <h3 className="font-serif text-[1.375rem] leading-snug text-balance transition-colors group-hover:text-neutral-500">
                           {item.title}
                         </h3>
                         {facts && (

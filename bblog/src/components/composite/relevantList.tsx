@@ -82,7 +82,7 @@ export default function RelevantList({
         <h2 className="font-serif text-3xl">{heading}</h2>
         <Link
           href="/blog/tags"
-          className="text-[0.9375rem] whitespace-nowrap transition-colors hover:text-leaf"
+          className="text-[0.9375rem] whitespace-nowrap transition-colors hover:text-neutral-500"
         >
           Browse topics
         </Link>

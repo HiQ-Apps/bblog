@@ -294,7 +294,7 @@ export default function PostsByTagsBrowser({
   const quietButton =
     "cursor-pointer rounded-md border border-input bg-white px-3.5 py-1.5 text-sm text-black shadow-none transition-colors hover:border-black hover:bg-white disabled:cursor-not-allowed disabled:opacity-40";
   const solidButton =
-    "cursor-pointer rounded-md border border-black bg-black px-3.5 py-1.5 text-sm text-white shadow-none transition-colors hover:border-deep hover:bg-deep";
+    "cursor-pointer rounded-md border border-black bg-black px-3.5 py-1.5 text-sm text-white shadow-none transition-colors hover:border-neutral-700 hover:bg-neutral-700";
 
   return (
     <div className="space-y-8">

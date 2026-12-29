@@ -48,14 +48,14 @@ export default function SiteMenu({ accounts, email }: Props) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Open menu"
-        className="flex size-11 cursor-pointer items-center justify-center rounded-md transition-colors hover:text-leaf md:hidden"
+        className="flex size-11 cursor-pointer items-center justify-center rounded-md transition-colors hover:text-neutral-500 md:hidden"
       >
         <Menu className="size-6" strokeWidth={1.5} aria-hidden />
       </SheetTrigger>
 
       <SheetContent
         side="right"
-        className="w-full gap-0 border-l-0 bg-deep p-8 text-deep-foreground sm:max-w-md sm:p-10 [&>button]:top-8 [&>button]:right-8 [&>button]:opacity-100 [&>button>svg]:size-6"
+        className="w-full gap-0 border-l-0 bg-black p-8 text-white sm:max-w-md sm:p-10 [&>button]:top-8 [&>button]:right-8 [&>button]:opacity-100 [&>button>svg]:size-6"
       >
         <SheetTitle className="font-sans text-sm font-normal text-white/75">
           Menu

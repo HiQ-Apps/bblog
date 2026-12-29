@@ -8,7 +8,6 @@
   --color-foreground: var(--foreground);
   --color-deep: var(--deep);
   --color-deep-foreground: var(--deep-foreground);
-  --color-leaf: var(--leaf);
 
   /* Three jobs: headlines, the text of an article, and everything small.
      Which typeface does each job is decided by the look, below. */
@@ -56,26 +55,23 @@
 }
 
 /*
-  Black and white, with one green.
+  Black and white, until the footer.
   Paper  #ffffff   page
-  Ink    #000000   text, buttons, active states
+  Ink    #000000   text, buttons, active states, the menu and the Feature format
   Stone  #5c5c5c   secondary text
   Mist   #e5e5e5   the outline of a box
   Fog    #f4f4f4   image placeholders, and the quiet boxes that set a note apart
   Deep   #1f4d40   the logo's green, darkened so white text reads on it:
-                   the footer, the Popular band, the menu and the Feature format
-  Leaf   #2f7462   the logo's green itself: star ratings, the page you are on in the bar,
-                   and the colour a link turns when pointed at
+                   the footer, and nowhere else
 
-  Nothing on the site is divided by a ruled line. Space, the green bands and the
-  quiet boxes do that work.
+  Nothing on the site is divided by a ruled line. Space, large centred headings
+  and the quiet boxes do that work. A link or a title turns grey when pointed at.
 
   To try another colour combination, change the values below. Every page follows.
 */
 :root {
   --deep: #1f4d40;
   --deep-foreground: #ffffff;
-  --leaf: #2f7462;
   --radius: 0.25rem;
   --background: #ffffff;
   --foreground: #000000;
@@ -263,13 +259,13 @@
       }
     }
   }
-  /* A link inside a sentence: underlined so it is easy to spot, green when pointed at. */
+  /* A link inside a sentence: underlined so it is easy to spot, grey when pointed at. */
   .text-link {
-    @apply underline decoration-1 underline-offset-4 transition-colors hover:text-leaf;
+    @apply underline decoration-1 underline-offset-4 transition-colors hover:text-neutral-500;
   }
-  /* The button: a black rectangle that turns green when pointed at. */
+  /* The button: a black rectangle that lightens when pointed at. */
   .button {
-    @apply inline-block rounded-md bg-black px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-deep;
+    @apply inline-block rounded-md bg-black px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-neutral-700;
   }
   /* A note set apart from the text around it: the affiliate line, "Good to know". */
   .quiet-box {
