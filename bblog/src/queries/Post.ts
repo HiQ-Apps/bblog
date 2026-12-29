@@ -1,6 +1,6 @@
 import "server-only";
 
-import { client, sanityFetch } from "@/sanity/the-good-standard/lib/live";
+import { client, sanityFetch } from "@/lib/sanity";
 import {
   allPostPaginatedQuery,
   mostRecentPostsQuery,
@@ -52,22 +52,24 @@ export async function getAllPostsPaginated(offset: number, limit: number) {
   return data as { items: any[]; total: number };
 }
 
+// These two are looked up afresh every few minutes, so a new post reaches the
+// sitemap and its topics reach the Topics page without the site being rebuilt.
 export async function getAllPostSlugs() {
-  const { data } = await sanityFetch({
-    query: allPostSlugsQuery,
-    perspective: "published",
-    stega: false,
-  });
+  const data = await client.fetch(
+    allPostSlugsQuery,
+    {},
+    { perspective: "published", next: { revalidate: 300 } },
+  );
   return data as { slug: string; updatedAt?: string }[];
 }
 
 export async function getAllTags() {
-  const { data } = await sanityFetch({
-    query: allTagsQuery,
-    perspective: "published",
-    stega: false,
-  });
-  return data as string[];
+  const data = await client.fetch(
+    allTagsQuery,
+    {},
+    { perspective: "published", next: { revalidate: 300 } },
+  );
+  return ((data ?? []) as string[]).filter((tag) => tag?.trim());
 }
 
 // Helper to get all tags with their counts

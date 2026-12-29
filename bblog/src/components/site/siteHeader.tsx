@@ -1,34 +1,24 @@
-import Image from "next/image";
-import Link from "next/link";
 import SiteMenu from "./siteMenu";
+import SiteName from "./siteName";
+import SiteNav from "./siteNav";
+import { getSiteSettings } from "@/lib/settings";
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const { accounts, email } = await getSiteSettings();
+
   return (
-    <header className="w-full border-b border-border">
-      <div className="shell grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center py-4 sm:py-5">
-        {/* Empty first column keeps the logo optically centred. */}
-        <span aria-hidden />
+    <>
+      <header className="w-full">
+        <div className="shell relative">
+          <SiteName />
+          {/* Phones only. Wider screens get the bar below instead. */}
+          <div className="absolute top-1.5 right-[calc(var(--edge)-0.625rem)] md:hidden">
+            <SiteMenu accounts={accounts} email={email} />
+          </div>
+        </div>
+      </header>
 
-        <Link
-          href="/"
-          className="flex items-center justify-center gap-3"
-          aria-label="The Good Standard, home"
-        >
-          <Image
-            src="/LOGO.png"
-            alt=""
-            width={48}
-            height={32}
-            priority
-            className="h-8 w-auto"
-          />
-          <span className="font-serif text-[1.625rem] leading-none tracking-tight">
-            The Good Standard
-          </span>
-        </Link>
-
-        <SiteMenu />
-      </div>
-    </header>
+      <SiteNav />
+    </>
   );
 }

@@ -294,7 +294,7 @@ export default function PostsByTagsBrowser({
   const quietButton =
     "cursor-pointer rounded-md border border-input bg-white px-3.5 py-1.5 text-sm text-black shadow-none transition-colors hover:border-black hover:bg-white disabled:cursor-not-allowed disabled:opacity-40";
   const solidButton =
-    "cursor-pointer rounded-md border border-black bg-black px-3.5 py-1.5 text-sm text-white shadow-none transition-opacity hover:bg-black hover:opacity-80";
+    "cursor-pointer rounded-md border border-black bg-black px-3.5 py-1.5 text-sm text-white shadow-none transition-colors hover:border-deep hover:bg-deep";
 
   return (
     <div className="space-y-8">
@@ -306,7 +306,7 @@ export default function PostsByTagsBrowser({
       />
 
       {/* Controls */}
-      <div className="flex flex-col gap-4 border-y border-border py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 text-sm lg:flex-row lg:items-center lg:justify-between">
         {/* Match mode */}
         <div
           className="flex items-center gap-2"
@@ -441,7 +441,7 @@ export default function PostsByTagsBrowser({
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="mb-4 max-h-[50vh] divide-y divide-border overflow-y-auto">
+              <div className="mb-4 max-h-[50vh] overflow-y-auto">
                 {saves.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
                     No saved selections.

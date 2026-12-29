@@ -12,20 +12,22 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-const pages = [
-  { label: "Home", href: "/", exact: true },
-  { label: "Articles", href: "/blog", exact: true },
-  { label: "Topics", href: "/blog/tags" },
-  { label: "About", href: "/about" },
-  { label: "Disclaimer", href: "/disclaimer" },
-];
+import type { Account } from "../../../site.config";
+import { isCurrent, mainPages, type Page } from "./pages";
 
-const elsewhere = [
-  { label: "Instagram", href: "https://www.instagram.com/thegoodstandard" },
-  { label: "Etsy shop", href: "https://www.etsy.com/shop/TheGoodStandard" },
-];
+type Props = {
+  accounts: Account[];
+  email: string;
+};
 
-export default function SiteMenu() {
+/** The menu button and its panel. Phones only: wider screens show the bar instead. */
+export default function SiteMenu({ accounts, email }: Props) {
+  const pages: Page[] = [
+    { label: "Home", href: "/" },
+    ...mainPages,
+    { label: "Disclaimer", href: "/disclaimer" },
+  ];
+
   const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? "/";
 
@@ -34,20 +36,28 @@ export default function SiteMenu() {
     setOpen(false);
   }, [pathname]);
 
+  // Close it too if the window grows wide enough for the bar to take over.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 48rem)");
+    const close = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         aria-label="Open menu"
-        className="-mr-2 flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-muted"
+        className="flex size-11 cursor-pointer items-center justify-center rounded-md transition-colors hover:text-leaf md:hidden"
       >
         <Menu className="size-6" strokeWidth={1.5} aria-hidden />
       </SheetTrigger>
 
       <SheetContent
         side="right"
-        className="w-full gap-0 border-l-0 bg-black p-8 text-white sm:max-w-md sm:p-10 [&>button]:top-8 [&>button]:right-8 [&>button]:opacity-100 [&>button>svg]:size-6"
+        className="w-full gap-0 border-l-0 bg-deep p-8 text-deep-foreground sm:max-w-md sm:p-10 [&>button]:top-8 [&>button]:right-8 [&>button]:opacity-100 [&>button>svg]:size-6"
       >
-        <SheetTitle className="font-sans text-sm font-normal text-white/65">
+        <SheetTitle className="font-sans text-sm font-normal text-white/75">
           Menu
         </SheetTitle>
         <SheetDescription className="sr-only">
@@ -57,17 +67,14 @@ export default function SiteMenu() {
         <nav aria-label="Main" className="mt-10">
           <ul className="space-y-3">
             {pages.map((page) => {
-              const isActive = page.exact
-                ? pathname === page.href
-                : pathname === page.href ||
-                  pathname.startsWith(`${page.href}/`);
+              const isActive = isCurrent(pathname, page.href);
               return (
                 <li key={page.href}>
                   <Link
                     href={page.href}
-                    aria-current={isActive ? "page" : undefined}
+                    aria-current={pathname === page.href ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`font-serif text-5xl leading-tight tracking-tight underline-offset-8 decoration-1 hover:underline ${
+                    className={`font-serif text-[2.75rem] leading-tight tracking-tight transition-opacity hover:opacity-70 sm:text-5xl ${
                       isActive ? "italic" : ""
                     }`}
                   >
@@ -79,23 +86,23 @@ export default function SiteMenu() {
           </ul>
         </nav>
 
-        <ul className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-10 text-[0.9375rem] text-white/65">
-          {elsewhere.map((item) => (
-            <li key={item.href}>
+        <ul className="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-10 text-[0.9375rem] text-white/75">
+          {accounts.map((item) => (
+            <li key={item.url}>
               <a
-                href={item.href}
+                href={item.url}
                 target="_blank"
                 rel="noopener"
-                className="underline-offset-4 hover:text-white hover:underline"
+                className="transition-colors hover:text-white"
               >
-                {item.label}
+                {item.name}
               </a>
             </li>
           ))}
           <li>
             <a
-              href="mailto:contact@thegoodstandard.org"
-              className="underline-offset-4 hover:text-white hover:underline"
+              href={`mailto:${email}`}
+              className="transition-colors hover:text-white"
             >
               Email
             </a>

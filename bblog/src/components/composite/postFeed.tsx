@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { PostCard } from "@/types/Post";
 import { formatDate } from "@/lib/utils";
+import { site } from "../../../site.config";
 
 type Props = {
   initialItems: PostCard[];
@@ -76,14 +77,14 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
 
   return (
     <>
-      <ul className="mt-10 w-full min-w-0 border-t border-border">
+      <ul className="mt-10 w-full min-w-0 space-y-12 md:space-y-14">
         {items.map((post, idx) => {
           const intro = post.intro?.trim() ?? "";
-          const prettyDate = formatDate(post.date);
+          const prettyDate = site.datesOnCards ? formatDate(post.date) : "";
           const tags = Array.isArray(post.tags) ? post.tags.slice(0, 4) : [];
 
           return (
-            <li key={post._id} className="border-b border-border py-7">
+            <li key={post._id}>
               <article>
                 <Link
                   href={`/blog/${post.id}`}
@@ -97,7 +98,7 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
                         fill
                         priority={idx < 2}
                         sizes="(min-width:768px) 40vw, 100vw"
-                        className="object-cover transition-opacity duration-300 group-hover:opacity-85"
+                        className="object-cover"
                       />
                     )}
                   </div>
@@ -111,7 +112,11 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
                         {prettyDate}
                       </time>
                     )}
-                    <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.2] tracking-tight text-balance underline-offset-4 decoration-1 group-hover:underline md:text-[2rem]">
+                    <h2
+                      className={`font-serif text-[1.75rem] leading-[1.2] tracking-tight text-balance transition-colors group-hover:text-leaf md:text-[2rem] ${
+                        prettyDate ? "mt-1.5" : ""
+                      }`}
+                    >
                       {post.title}
                     </h2>
                     {intro && (
@@ -135,7 +140,7 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
       {/* Sentinel */}
       <div
         ref={sentinelRef}
-        className="flex h-16 w-full items-center justify-center text-sm text-muted-foreground"
+        className="mt-8 flex h-16 w-full items-center justify-center text-sm text-muted-foreground"
         aria-live="polite"
       >
         {loading && <span>Loading more articles…</span>}

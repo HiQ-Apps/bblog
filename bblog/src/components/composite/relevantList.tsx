@@ -80,7 +80,10 @@ export default function RelevantList({
     <section className={(className ?? "") + " w-full font-sans"}>
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="font-serif text-3xl">{heading}</h2>
-        <Link href="/blog/tags" className="text-link text-[0.9375rem]">
+        <Link
+          href="/blog/tags"
+          className="text-[0.9375rem] whitespace-nowrap transition-colors hover:text-leaf"
+        >
           Browse topics
         </Link>
       </div>

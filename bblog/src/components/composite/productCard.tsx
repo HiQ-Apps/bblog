@@ -25,6 +25,8 @@ export type GenericProduct = {
   /** Optional bits */
   description?: string | null;
   priceSnapshot?: PriceSnap;
+  /** A price already written out, such as "$19.99". Used when there is no snapshot. */
+  price?: string | null;
   retailer?: string | null; // e.g. "Amazon", "Etsy"
   features?: string[]; // short bullet list
 };
@@ -73,7 +75,7 @@ export default function ProductCard({
     product;
 
   const img = imgUrl(image);
-  const prettyPrice = fmtPrice(priceSnapshot);
+  const prettyPrice = fmtPrice(priceSnapshot) ?? (product.price?.trim() || null);
 
   const site = retailer ?? domain(url) ?? "shop";
 
@@ -130,7 +132,7 @@ export default function ProductCard({
               target="_blank"
               rel="nofollow sponsored noopener"
               aria-label={`View ${title} on ${site}`}
-              className="mt-5 inline-block rounded-md bg-black px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-opacity hover:opacity-80"
+              className="button mt-5"
             >
               {prettyPrice ? `${prettyPrice} on ${site}` : `View on ${site}`}
             </a>
@@ -139,4 +141,89 @@ export default function ProductCard({
       </div>
     </article>
   );
+}
+
+/** The same product, set upright for a grid: photo on top, button at the foot. */
+export function ProductTile({ product }: { product: GenericProduct }) {
+  const { title, description, image, url, priceSnapshot, retailer } = product;
+
+  const img = imgUrl(image);
+  const prettyPrice = fmtPrice(priceSnapshot) ?? (product.price?.trim() || null);
+  const site = retailer ?? domain(url) ?? "shop";
+
+  return (
+    <article
+      itemScope
+      itemType="https://schema.org/Product"
+      className="not-prose flex h-full min-w-0 flex-col rounded-md border border-black p-4 font-sans sm:p-5"
+    >
+      {img && (
+        <div className="relative aspect-square w-full overflow-hidden bg-white">
+          <Image
+            src={img}
+            alt={title || "Product image"}
+            fill
+            className="object-contain object-center"
+            sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 90vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )}
+      <p className="mt-4 text-sm text-muted-foreground">{site}</p>
+      <h3
+        itemProp="name"
+        className="mt-1 line-clamp-3 font-serif text-xl leading-snug break-words"
+      >
+        {title}
+      </h3>
+      {description && (
+        <p
+          itemProp="description"
+          className="mt-2 line-clamp-4 text-sm leading-relaxed text-muted-foreground break-words"
+        >
+          {description}
+        </p>
+      )}
+      {url && (
+        <div className="mt-auto pt-5">
+          <a
+            href={url}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            aria-label={`View ${title} on ${site}`}
+            className="button block px-4 text-center"
+          >
+            {prettyPrice ? `${prettyPrice} on ${site}` : `View on ${site}`}
+          </a>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** A product block from a post's body, whichever kind it is, in the card's own terms. */
+export function toProduct(value: any): GenericProduct | null {
+  if (value?._type === "amazonProduct") {
+    const product = value.product;
+    if (!product) return null;
+    return {
+      title: product.title,
+      description: product.description ?? null,
+      image: product.imageUrl ?? null,
+      url: product.detailPageUrl ?? undefined,
+      priceSnapshot: product.priceSnapshot ?? null,
+      retailer: "Amazon",
+      features: product.features,
+    };
+  }
+  return {
+    title: value?.productName ?? value?.imageAlt ?? "Product",
+    url: value?.link?.trim() || undefined,
+    image: value?.image ?? null,
+    description: value?.description?.trim() || null,
+    price: value?.price ?? null,
+    retailer: value?.retailer ?? null,
+    features: value?.features ?? [],
+  };
 }

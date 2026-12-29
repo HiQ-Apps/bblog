@@ -25,7 +25,7 @@ export const TagsWrapper = ({ tags, selected, onChange }: TagsWrapperProps) => {
                 type="button"
                 aria-pressed={isOn}
                 onClick={() => toggle(tag)}
-                className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
+                className={`cursor-pointer rounded-md border px-3.5 py-1.5 text-sm transition-colors ${
                   isOn
                     ? "border-black bg-black text-white"
                     : "border-input bg-white text-black hover:border-black"
