@@ -140,11 +140,10 @@ export default function PostsFeed({ initialItems, total, pageSize }: Props) {
       {/* Sentinel */}
       <div
         ref={sentinelRef}
-        className="mt-8 flex h-16 w-full items-center justify-center text-sm text-muted-foreground"
+        className={`flex w-full items-center justify-center text-sm text-muted-foreground ${loading ? "mt-8 h-16" : ""}`}
         aria-live="polite"
       >
         {loading && <span>Loading more articles…</span>}
-        {!hasMore && !loading && <span>That’s every article so far.</span>}
       </div>
     </>
   );

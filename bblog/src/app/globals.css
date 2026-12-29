@@ -119,10 +119,6 @@
     --name-fit        sizes the name so it runs from one edge of the page to the other
     --name-spacing    the space between the name's letters
     --name-case       "uppercase" when the name is in capitals
-    --name-opsz       for typefaces that redraw themselves at large sizes: the
-                      size the name is drawn for, so its width stays predictable
-    --name-leading    the height of the name's line, as a share of its size
-    --name-word-gap   extra space between the name's words, for some handwriting
     --display         headlines
     --display-weight  how heavy headlines are set
     --reading         the text of an article
@@ -131,7 +127,7 @@
 :root {
   /* Evens out the text of an article, so that small letters come out the same
      height whichever typeface is chosen. The number is that height as a share
-     of the type size; it is Newsreader's, the typeface the sizes were set by. */
+     of the type size; a typeface with taller small letters is drawn a little smaller to match. */
   --reading-adjust: 0.428;
 }
 
@@ -210,7 +206,6 @@
     font-family: var(--name-face), Georgia, serif;
     font-weight: var(--name-weight);
     letter-spacing: var(--name-spacing);
-    word-spacing: var(--name-word-gap, 0);
     text-transform: var(--name-case);
   }
   /* The name across the top of every page, sized to run from one edge to the other. */
@@ -221,12 +216,52 @@
     display: block;
     font-size: 11vw;
     font-size: calc(var(--name-fit) * 1cqw);
-    font-variation-settings: "opsz" var(--name-opsz, 72);
-    line-height: var(--name-leading, 0.95);
+    line-height: 0.95;
     /* Letter spacing also follows the last letter. This takes that back, so the name sits in the middle. */
     margin-right: calc(var(--name-spacing) * -1);
     text-align: center;
     white-space: nowrap;
+  }
+  /*
+    The footer. It fills the screen, with the leaf from the logo drawn large and
+    faint behind it. In browsers that can tie movement to scrolling, the leaf
+    drifts down into place as the footer comes into view, the bar of pages drops
+    in at the top, and the name rises to meet it. Elsewhere, and for anyone who
+    has asked their device for less motion, everything sits in place.
+  */
+  .site-footer {
+    view-timeline-name: --footer;
+  }
+  .footer-heart {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    /* Taller than the footer on a wide screen; on a phone, small enough to show its sides. */
+    height: min(125%, 170vw);
+    max-width: none;
+    translate: -50% -50%;
+    opacity: 0.09;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .footer-heart {
+        animation: footer-heart linear both;
+        animation-timeline: --footer;
+        animation-range: entry 0% entry 100%;
+      }
+      .footer-bar {
+        animation: footer-bar linear both;
+        animation-timeline: --footer;
+        animation-range: entry 75% entry 100%;
+      }
+      .footer-name {
+        animation: footer-name linear both;
+        animation-timeline: --footer;
+        animation-range: entry 30% entry 100%;
+      }
+    }
   }
   /* A link inside a sentence: underlined so it is easy to spot, green when pointed at. */
   .text-link {
@@ -274,5 +309,22 @@
   /* The Journal format reads a little larger, like a letter. */
   [data-format="journal"] .article-body {
     @apply text-[1.25rem];
+  }
+}
+
+@keyframes footer-heart {
+  from {
+    transform: translateY(-28%) scale(0.92);
+  }
+}
+@keyframes footer-bar {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+@keyframes footer-name {
+  from {
+    transform: translateY(35%);
   }
 }

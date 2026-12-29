@@ -20,17 +20,14 @@ export const site = {
   ],
 
   // How the site looks to visitors: a typeface for each of four jobs, whether
-  // the name is in capitals, and how wide the page is. look.ts lists every
-  // typeface by the word to write here.
-  // On your own computer, the "Try a look" button in the corner of every page
-  // tries other looks without changing anything here. Its "Copy the settings"
-  // button gives you these lines for the look on screen, ready to paste in.
+  // the name is in capitals, and how wide the page is. look.ts lists the
+  // typefaces by the word to write here, and says how to add one.
   look: {
-    name: "newsreader",
-    headlines: "newsreader",
-    text: "newsreader",
-    menus: "hanken",
-    capitals: false,
+    name: "cormorant",
+    headlines: "cormorant",
+    text: "literata",
+    menus: "archivo",
+    capitals: true,
     width: "full", // or "column": pages keep to the middle of the window
   } as Look,
 
