@@ -40,7 +40,7 @@ export default function PreviewPdf({
 
       <DialogContent className="max-w-5xl w-[94vw] h-[71vh] p-0 overflow-hidden">
         {/* Header */}
-        <div className="flex flex-col items-center justify-between border-b px-4 pt-4 space-y-4">
+        <div className="flex flex-col items-center justify-between px-4 pt-4 space-y-4">
           <DialogHeader className="p-0">
             <DialogTitle className="text-base font-medium truncate">
               {filename}

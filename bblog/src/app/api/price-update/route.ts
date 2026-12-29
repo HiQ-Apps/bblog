@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@sanity/client";
 import groq from "groq";
 import { paapiFetch } from "@/lib/paapi";
+import { site } from "../../../../site.config";
 
 /** ----------------- CORS + Auth ----------------- **/
 const ALLOWED_ORIGINS = (process.env.CORS_ORIGINS ?? "")
@@ -63,8 +64,8 @@ export async function OPTIONS(req: Request) {
 
 /** ----------------- Sanity client ---------------- **/
 const sanity = createClient({
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
-  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET!,
+  projectId: site.sanity.projectId,
+  dataset: site.sanity.dataset,
   token: process.env.SANITY_WRITE_TOKEN!, // server-side write token
   apiVersion: "2025-01-01",
   useCdn: false,

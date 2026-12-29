@@ -1,8 +1,8 @@
-import Script from "next/script";
-import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
-import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
+import { fontVariables } from "@/lib/fonts";
+import { site } from "../../site.config";
+import { lookVars } from "../../look";
 
 import {
   SITE_NAME,
@@ -10,22 +10,11 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
-import SiteHeader from "@/components/site/siteHeader";
-import SiteFooter from "@/components/site/siteFooter";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-});
-
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-hanken",
-  display: "swap",
-});
+// On your own computer only: put back the look last tried with "Try a look",
+// before the page is drawn, so it does not flash the usual one first.
+const dev = process.env.NODE_ENV === "development";
+const restoreLook = `try{var d=document.documentElement,k=JSON.parse(localStorage.getItem("site-look")||"{}");if(k.vars)for(var v in k.vars)d.style.setProperty(v,k.vars[v]);if(k.look&&k.look.width)d.dataset.width=k.look.width}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -40,83 +29,31 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
   icons: { icon: "/LOGO.png" },
+  // Proof of ownership for Pinterest and the ad network.
+  other: {
+    "p:domain_verify": "e1aca7c406dc455725e10268ffc8105a",
+    "fo-verify": "6337d716-9792-4f87-b1bd-7c2886f3c118",
+  },
 };
 
-export default async function RootLayout({
+// Only what every address shares. The site's own pages get their header, footer,
+// analytics and ads from (site)/layout.tsx; the studio at /studio gets none of them.
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <meta
-          name="p:domain_verify"
-          content="e1aca7c406dc455725e10268ffc8105a"
-        />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-8FK103BLYZ"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-8FK103BLYZ');
-          `}
-        </Script>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3628542699195263"
-          crossOrigin="anonymous"
-        ></script>
-        <meta name="fo-verify" content="6337d716-9792-4f87-b1bd-7c2886f3c118" />
-      </head>
-      <body
-        className={`${newsreader.variable} ${hanken.variable} antialiased w-full overflow-x-hidden`}
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-2 focus:text-white"
-        >
-          Skip to content
-        </a>
-        <div className="flex min-h-screen w-full flex-col">
-          <SiteHeader />
-          <main id="main-content" className="w-full min-w-0 flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
-
-        {/* Sitewide JSON-LD */}
-        <Script
-          id="ld-website"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: SITE_NAME,
-              url: SITE_URL,
-            }),
-          }}
-        />
-        <Script
-          id="ld-org"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: SITE_NAME,
-              url: SITE_URL,
-              logo: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-            }),
-          }}
-        />
-        <Analytics />
+    <html
+      lang="en"
+      className={fontVariables}
+      style={lookVars(site.look) as React.CSSProperties}
+      data-width={site.look.width}
+      suppressHydrationWarning={dev}
+    >
+      <body className="antialiased w-full overflow-x-hidden">
+        {dev && <script dangerouslySetInnerHTML={{ __html: restoreLook }} />}
+        {children}
       </body>
     </html>
   );

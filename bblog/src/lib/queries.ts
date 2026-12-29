@@ -1,154 +1,40 @@
 import { groq } from "next-sanity";
 
+// A whole post. Photos are left as Sanity stores them: src/lib/photo.ts works out
+// their addresses, the same way for the site and for the studio's Preview tab.
+const postFields = `
+  ...,
+  "slug": slug.current,
+  content[]{
+    ...,
+    _type == "downloadGroup" => {
+      ...,
+      items[]{
+        ...,
+        "url": file.asset->url,
+        "filename": coalesce(downloadName, file.asset->originalFilename)
+      }
+    }
+  }
+`;
+
 export const postBySlugQuery = groq`
 *[
   _type == "post" &&
   slug.current == $slug &&
   !(_id in path("drafts.**")) &&
+  !(_id in path("versions.**")) &&
   coalesce(publishedAt, _createdAt) <= now()
-][0]{
-  _id,
-  title,
-  "slug": slug.current,
-  publishedAt,
-  preview,
-
-  heroImage{
-    asset->{ url, metadata{ dimensions{ width, height } } },
-    alt,
-    caption,
-    // include custom size fields if you added them on hero too
-    width,
-    height,
-    link
-  },
-
-  discountCodes[]{
-    _key,
-    _type,
-    code,
-    description
-  },
-
-  content[]{
-    ...,
-
-    // Plain editorial images (includes your custom width/height fields)
-    _type == "image" => {
-      _type,
-      asset->{ url, metadata{ dimensions{ width, height } } },
-      alt,
-      caption,
-      link,
-      width,
-      height
-    },
-
-    // Your custom product card object (generic affiliates)
-    _type == "productCard" => {
-      _type,
-      title,
-      link,
-      description,
-      retailer,
-      price,
-      image{
-        asset->{ url, metadata{ dimensions{ width, height } } },
-        alt
-      }
-    },
-
-    // Amazon product block (shape must match your schema)
-    _type == "amazonProduct" => {
-      _type,
-      asin,
-      product{
-        title,
-        description,
-        detailPageUrl,
-        priceSnapshot,
-        features,
-        imageUrl
-      }
-    },
-
-    _type == "downloadGroup" => {
-      _key,
-      _type,
-      items[]{
-        _key,
-        label,
-        forceDownload,
-        downloadName,
-        "url": file.asset->url,
-        "filename": coalesce(downloadName, file.asset->originalFilename),
-        // optional extras
-        "size": file.asset->size,
-        "mimeType": file.asset->mimeType,
-        "extension": file.asset->extension
-      }
-    },
-
-    _type == "tableOfContents" =>{
-      _key,
-      title,
-      mode,
-      depth,
-      showNumbers,
-      items[]{
-        _key,
-        title,
-        anchorId,
-        level,
-        icon
-      }
-    }
-  },
-  tags,
-  canonicalUrl,
-
-  metaImage{
-    asset->{ url, metadata{ dimensions{ width, height } } },
-    // optional extras if you use them
-    alt,
-    caption,
-    width,
-    height,
-    link
-  },
-
-  sources[]{ name, url }
-}
+][0]{${postFields}}
 `;
 
+// With draft mode on: the draft if there is one, otherwise the published post.
 export const postBySlugDraftQuery = groq`
 *[
   _type == "post" &&
-  slug.current == $slug
-][0]{
-  _id,
-  title,
-  "slug": slug.current,
-  publishedAt,
-  preview,
-  heroImage{
-    asset->{ url, metadata{ dimensions{ width, height } } },
-    alt,
-    caption
-  },
-  content[]{
-    ...,
-    _type == "image" => {
-      asset->{ url, metadata{ dimensions{ width, height } } },
-      alt,
-      link
-    }
-  },
-  tags,
-  canonicalUrl,
-  metaImage{ asset->{ url, metadata{ dimensions{ width, height } } } },
-  sources[]{ name, url }
-}
+  slug.current == $slug &&
+  !(_id in path("versions.**"))
+] | order(select(_id in path("drafts.**") => 0, 1))[0]{${postFields}}
 `;
 
 export const allPostPaginatedQuery = groq`

@@ -1,17 +1,21 @@
 import Link from "next/link";
+import { getSiteSettings } from "@/lib/settings";
+import { mainPages } from "./pages";
 
-const elsewhere = [
-  { label: "Instagram", href: "https://www.instagram.com/thegoodstandard" },
-  { label: "Etsy shop", href: "https://www.etsy.com/shop/TheGoodStandard" },
-];
+export default async function SiteFooter() {
+  const { accounts, email } = await getSiteSettings();
 
-export default function SiteFooter() {
+  const pages = [
+    ...mainPages,
+    { label: "Disclaimer and privacy", href: "/disclaimer" },
+  ];
+
   return (
-    <footer className="mt-14 w-full bg-black text-white">
-      <div className="shell grid gap-10 py-12 text-[0.9375rem] md:grid-cols-[2fr_1fr_1fr]">
+    <footer className="mt-16 w-full bg-deep text-deep-foreground md:mt-24">
+      <div className="shell grid gap-10 py-12 text-[0.9375rem] md:grid-cols-[2fr_1fr_1fr] md:py-14">
         <div className="max-w-[44ch]">
-          <p className="font-serif text-4xl tracking-tight">The Good Standard</p>
-          <p className="mt-4 text-white/65">
+          <p className="site-name text-4xl leading-tight">The Good Standard</p>
+          <p className="mt-4 text-white/75">
             Some articles include affiliate links. Editorial coverage stays
             independent and unsponsored unless clearly noted.
           </p>
@@ -19,58 +23,39 @@ export default function SiteFooter() {
 
         <nav aria-label="Site">
           <ul className="space-y-2">
-            <li>
-              <Link href="/blog" className="hover:underline underline-offset-4">
-                Articles
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog/tags"
-                className="hover:underline underline-offset-4"
-              >
-                Topics
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/about"
-                className="hover:underline underline-offset-4"
-              >
-                About
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/disclaimer"
-                className="hover:underline underline-offset-4"
-              >
-                Disclaimer and privacy
-              </Link>
-            </li>
+            {pages.map((page) => (
+              <li key={page.href}>
+                <Link
+                  href={page.href}
+                  className="transition-opacity hover:opacity-70"
+                >
+                  {page.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
         <nav aria-label="Elsewhere">
           <ul className="space-y-2">
-            {elsewhere.map((item) => (
-              <li key={item.href}>
+            {accounts.map((item) => (
+              <li key={item.url}>
                 <a
-                  href={item.href}
+                  href={item.url}
                   target="_blank"
                   rel="noopener"
-                  className="hover:underline underline-offset-4"
+                  className="transition-opacity hover:opacity-70"
                 >
-                  {item.label}
+                  {item.name}
                 </a>
               </li>
             ))}
             <li>
               <a
-                href="mailto:contact@thegoodstandard.org"
-                className="hover:underline underline-offset-4"
+                href={`mailto:${email}`}
+                className="break-words transition-opacity hover:opacity-70"
               >
-                contact@thegoodstandard.org
+                {email}
               </a>
             </li>
           </ul>

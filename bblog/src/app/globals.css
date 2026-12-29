@@ -6,10 +6,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-leaf: var(--leaf);
 
-  /* Two families: a reading serif and a quiet sans for interface text. */
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Three jobs: headlines, the text of an article, and everything small.
+     Which typeface does each job is decided by the look, below. */
+  --font-serif: var(--display), Georgia, "Times New Roman", serif;
+  --font-reading: var(--reading), Georgia, "Times New Roman", serif;
+  --font-sans: var(--ui), system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Legacy utility names kept so older markup follows the new type system. */
   --font-playfair: var(--font-serif);
   --font-lora: var(--font-serif);
@@ -51,15 +56,26 @@
 }
 
 /*
-  Black and white.
+  Black and white, with one green.
   Paper  #ffffff   page
   Ink    #000000   text, buttons, active states
   Stone  #5c5c5c   secondary text
-  Mist   #e5e5e5   hairlines
-  Fog    #f4f4f4   image placeholders, quiet fills
-  The only colour on the site is the green of the logo and the photographs.
+  Mist   #e5e5e5   the outline of a box
+  Fog    #f4f4f4   image placeholders, and the quiet boxes that set a note apart
+  Deep   #1f4d40   the logo's green, darkened so white text reads on it:
+                   the footer, the Popular band, the menu and the Feature format
+  Leaf   #2f7462   the logo's green itself: star ratings, the page you are on in the bar,
+                   and the colour a link turns when pointed at
+
+  Nothing on the site is divided by a ruled line. Space, the green bands and the
+  quiet boxes do that work.
+
+  To try another colour combination, change the values below. Every page follows.
 */
 :root {
+  --deep: #1f4d40;
+  --deep-foreground: #ffffff;
+  --leaf: #2f7462;
   --radius: 0.25rem;
   --background: #ffffff;
   --foreground: #000000;
@@ -94,9 +110,61 @@
   --sidebar-ring: #000000;
 }
 
+/*
+  The look: which typeface does which job. The values are worked out in look.ts
+  from the look that site.config.ts names, and are set on the page's outermost
+  element (src/app/layout.tsx), so none of them is given a value here.
+    --name-face       the site's name
+    --name-weight     how heavy the name is set
+    --name-fit        sizes the name so it runs from one edge of the page to the other
+    --name-spacing    the space between the name's letters
+    --name-case       "uppercase" when the name is in capitals
+    --name-opsz       for typefaces that redraw themselves at large sizes: the
+                      size the name is drawn for, so its width stays predictable
+    --name-leading    the height of the name's line, as a share of its size
+    --name-word-gap   extra space between the name's words, for some handwriting
+    --display         headlines
+    --display-weight  how heavy headlines are set
+    --reading         the text of an article
+    --ui              menus, captions, buttons and other small text
+*/
+:root {
+  /* Evens out the text of an article, so that small letters come out the same
+     height whichever typeface is chosen. The number is that height as a share
+     of the type size; it is Newsreader's, the typeface the sizes were set by. */
+  --reading-adjust: 0.428;
+}
+
+/*
+  Page width. "column" keeps every page to a column in the middle of the window;
+  "full" lets pages, articles included, run to its edges. --edge is the space
+  kept clear at each side.
+*/
+:root {
+  --page: 72rem;
+  --edge: 1.25rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --edge: 2rem;
+  }
+}
+[data-width="full"] {
+  --page: none;
+  --edge: clamp(1.25rem, 4vw, 4rem);
+}
+
 @layer base {
   * {
     @apply border-border;
+  }
+  /* Headlines take their weight from the look, unless a page says otherwise. */
+  .font-serif {
+    font-weight: var(--display-weight);
+    font-size-adjust: none;
+  }
+  .font-reading {
+    font-size-adjust: var(--reading-adjust);
   }
   html {
     scroll-behavior: smooth;
@@ -133,17 +201,78 @@
 @layer components {
   /* Page column shared by every page. */
   .shell {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full;
+    max-width: var(--page);
+    padding-inline: var(--edge);
   }
-  /* Underlined text link used in running copy and for "read more" actions. */
+  /* The site's name, wherever it is written: across the top, and in the footer. */
+  .site-name {
+    font-family: var(--name-face), Georgia, serif;
+    font-weight: var(--name-weight);
+    letter-spacing: var(--name-spacing);
+    word-spacing: var(--name-word-gap, 0);
+    text-transform: var(--name-case);
+  }
+  /* The name across the top of every page, sized to run from one edge to the other. */
+  .name-wide {
+    container-type: inline-size;
+  }
+  .name-wide a {
+    display: block;
+    font-size: 11vw;
+    font-size: calc(var(--name-fit) * 1cqw);
+    font-variation-settings: "opsz" var(--name-opsz, 72);
+    line-height: var(--name-leading, 0.95);
+    /* Letter spacing also follows the last letter. This takes that back, so the name sits in the middle. */
+    margin-right: calc(var(--name-spacing) * -1);
+    text-align: center;
+    white-space: nowrap;
+  }
+  /* A link inside a sentence: underlined so it is easy to spot, green when pointed at. */
   .text-link {
-    @apply underline decoration-1 underline-offset-4 transition-[text-decoration-color] hover:decoration-transparent;
+    @apply underline decoration-1 underline-offset-4 transition-colors hover:text-leaf;
+  }
+  /* The button: a black rectangle that turns green when pointed at. */
+  .button {
+    @apply inline-block rounded-md bg-black px-5 py-2.5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-deep;
+  }
+  /* A note set apart from the text around it: the affiliate line, "Good to know". */
+  .quiet-box {
+    @apply rounded-md bg-muted px-5 py-4;
   }
   /* Long-form copy outside of articles (about, disclaimer). */
   .prose-quiet {
-    @apply font-serif text-[1.1875rem] leading-[1.7];
+    @apply font-reading text-[1.1875rem] leading-[1.7];
+    font-size-adjust: var(--reading-adjust);
   }
   .prose-quiet > * + * {
     @apply mt-5;
+  }
+
+  /* A photo or grid that runs wider than the centred column of text it sits in. */
+  .breakout {
+    position: relative;
+    left: 50%;
+    width: min(64rem, 100vw - 2 * var(--edge));
+    max-width: none;
+    transform: translateX(-50%);
+  }
+
+  /* The Guide format numbers its headings: 01, 02, 03. */
+  [data-format="guide"] .article-body {
+    counter-reset: step;
+  }
+  [data-format="guide"] .article-body > h2 {
+    counter-increment: step;
+    @apply mt-16;
+  }
+  [data-format="guide"] .article-body > h2::before {
+    content: counter(step, decimal-leading-zero);
+    @apply mb-2 block font-sans text-sm font-semibold tracking-wide;
+  }
+
+  /* The Journal format reads a little larger, like a letter. */
+  [data-format="journal"] .article-body {
+    @apply text-[1.25rem];
   }
 }
