@@ -328,16 +328,16 @@ const TOPS: Record<Format, (props: TopProps) => React.ReactNode> = {
   feature: Feature,
 };
 
-// Where the text sits. "side" is a column on the left with the contents beside it;
+// Where the text sits. "side" runs it across the page, with the contents beside it;
 // the rest centre a column of the given width.
 const COLUMN: Record<Format, "side" | string> = {
   classic: "side",
   split: "side",
-  essay: "max-w-[42rem]",
-  journal: "max-w-[38rem]",
-  guide: "max-w-[42rem]",
-  roundup: "max-w-[42rem]",
-  feature: "max-w-[42rem]",
+  essay: "max-w-[56rem]",
+  journal: "max-w-[50rem]",
+  guide: "max-w-[56rem]",
+  roundup: "max-w-[56rem]",
+  feature: "max-w-[56rem]",
 };
 
 /* ---------- The page ---------- */
@@ -392,7 +392,7 @@ export default function Article({ post }: { post: Post }) {
         <div
           className={`shell mt-10 ${hasToc ? "grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_14rem]" : ""}`}
         >
-          <div className="min-w-0 max-w-[42rem]">
+          <div className="min-w-0">
             {/* Inline contents on small screens */}
             {hasToc && (
               <div className="mb-10 lg:hidden">

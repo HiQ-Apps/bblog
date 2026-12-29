@@ -11,13 +11,15 @@ export default function SiteFrame({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <div className="flex min-h-screen w-full flex-col">
+      {/* The header and the page share a box, so the bar of pages, which stays at
+          the top of the window, leaves with the page when the footer arrives. */}
+      <div className="flex min-h-svh w-full flex-col pb-16 md:pb-24">
         <SiteHeader />
         <main id="main-content" className="w-full min-w-0 flex-1">
           {children}
         </main>
-        <SiteFooter />
       </div>
+      <SiteFooter />
     </>
   );
 }

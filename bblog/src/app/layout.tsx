@@ -11,11 +11,6 @@ import {
   DEFAULT_OG_IMAGE,
 } from "@/lib/seo";
 
-// On your own computer only: put back the look last tried with "Try a look",
-// before the page is drawn, so it does not flash the usual one first.
-const dev = process.env.NODE_ENV === "development";
-const restoreLook = `try{var d=document.documentElement,k=JSON.parse(localStorage.getItem("site-look")||"{}");if(k.vars)for(var v in k.vars)d.style.setProperty(v,k.vars[v]);if(k.look&&k.look.width)d.dataset.width=k.look.width}catch(e){}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
@@ -49,12 +44,8 @@ export default function RootLayout({
       className={fontVariables}
       style={lookVars(site.look) as React.CSSProperties}
       data-width={site.look.width}
-      suppressHydrationWarning={dev}
     >
-      <body className="antialiased w-full overflow-x-hidden">
-        {dev && <script dangerouslySetInnerHTML={{ __html: restoreLook }} />}
-        {children}
-      </body>
+      <body className="antialiased w-full overflow-x-hidden">{children}</body>
     </html>
   );
 }
